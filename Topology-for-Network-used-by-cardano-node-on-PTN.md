@@ -1,4 +1,3 @@
-### Topology for Network used by cardano-node on PTN
 
 ```
 {
