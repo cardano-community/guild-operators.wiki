@@ -79,7 +79,8 @@ HyZ+SQ3odbYPHp8OyIk/nbkzbWbOXbVYmcS4mIWKoUZGiZi6b1Fb9334nvL0sgOktB7dlKnSvUcsWOQp
 
 ```
 
-### Create certificates - For BFT members, __SKIP THIS STEP__!
+### Create certificates
+For BFT members, __SKIP THIS STEP__!
 ```
 # Create the cert
 # It's not necessary as the certs are in the genesis file.
