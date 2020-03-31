@@ -56,83 +56,17 @@ curl  https://raw.githubusercontent.com/cardano-community/guild-operators/master
 $ sed -i -e "s#GenesisFile:.*#GenesisFile: `pwd`/pbft_genesis.json#" ~/ptn/config/pbft_config.json
 ```
 
-### Create `node.config` file (Optional)
-
-__DO NOT DO THIS__ if you use the downloaded one from the previous step.
-
-``` bash
-$ cd ~/ptn/config && cat > node.config <<EOF
-# Node config
-# It also generates the initial random node ID.
-# Not Required for PBFT NodeId: `od -A n -t u8 -N 8 /dev/urandom`
-# Not required for PBFT NumCoreNodes: 1
-PBftSignatureThreshold: 1000000000000000
-GenesisFile: `pwd`/pbft_genesis.json
-Protocol: RealPBFT
-RequiresNetworkMagic: RequiresNoMagic
-TurnOnLogMetrics: False
-TurnOnLogging: True
-ViewMode: SimpleView
-
-# Update Params
-ApplicationName: cardano-sl
-ApplicationVersion: 1
-LastKnownBlockVersion-Major: 0
-LastKnownBlockVersion-Minor: 2
-LastKnownBlockVersion-Alt: 0
-
-# Logging
-
-# global filter; messages must have at least this severity to pass:
-minSeverity: Info
-
-# if not indicated otherwise, then messages are passed to these backends:
-defaultBackends:
-  - KatipBK
-
-# if not indicated otherwise, then log output is directed to this:
-defaultScribes:
-  - - StdoutSK
-    - stdout
-
-# more options which can be passed as key-value pairs:
-options:
-  # Disable "Critical" logs that are actually metrics...
-  mapBackends:
-    cardano.node-metrics: []
-    cardano.node.BlockFetchDecision.peers: []
-    cardano.node.ChainDB.metrics: []
-    cardano.node.metrics.ChainDB: []
-    cardano.node.metrics: []
-    cardano.node.metrics: []
-
-# these backends are initialized:
-setupBackends:
-  - KatipBK
-
-# here we set up outputs of logging in 'katip':
-setupScribes:
-  - scName: stdout
-    scKind: StdoutSK
-    scFormat: ScText
-EOF
-```
-
 ### Create singing and verifying keys
 
-For BFT members, __DO NOT GENERATE KEY__, use the given one by `Priyank`.
+For BFT members, __SKIP THIS STEP__, use the given one by `Priyank`.
 
 ``` bash
 $ cardano-cli keygen --real-pbft --secret ~/ptn/data/pbft0.key --no-password
 ```
 
-### Create certs
-
-Certs is generated/derived from the generated/given `pbft0.key` above.
+### Create verification key
 
 ``` bash
-$ cardano-cli to-verification --real-pbft --secret  ~/ptn/data/pbft0.key --to pub.key
-
 
 # Create the verification key
 $ cardano-cli to-verification --real-pbft --secret ~/ptn/data/pbft0.key --to ~/ptn/data/pbft0.vfk
@@ -142,9 +76,10 @@ $ cardano-cli signing-key-public --real-pbft --secret ~/ptn/data/pbft0.key | awk
 HyZ+SQ3odbYPHp8OyIk/nbkzbWbOXbVYmcS4mIWKoUZGiZi6b1Fb9334nvL0sgOktB7dlKnSvUcsWOQpAFFzTA==
 $ cat ~/ptn/data/pbft0.vfk
 HyZ+SQ3odbYPHp8OyIk/nbkzbWbOXbVYmcS4mIWKoUZGiZi6b1Fb9334nvL0sgOktB7dlKnSvUcsWOQpAFFzTA==
+
 ```
 
-Only For BFT members, __DO NOT GENERATE KEY__!
+### Create certificates - For BFT members, __SKIP THIS STEP__!
 ```
 # Create the cert
 # It's not necessary as the certs are in the genesis file.
@@ -155,47 +90,16 @@ $ cardano-cli issue-delegation-certificate \
 --secret <THE ISSUER SECRET/KEY FOR GENESIS> \
 --delegate-key ~/ptn/data/pbft0.key \
 --certificate ~/ptn/data/pbft0.cert
-
-# THIS ONLY WORKS, IF YOUR verification key is in the genesis file. To check:
-grep `cat ~/ptn/data/pbft0.vfk` ~/ptn/config/pbft_genesis.json
-"delegatePk": "HyZ+SQ3odbYPHp8OyIk/nbkzbWbOXbVYmcS4mIWKoUZGiZi6b1Fb9334nvL0sgOktB7dlKnSvUcsWOQpAFFzTA==",
-
-
+```
+### For BFT members only, extract your cert from genesis using below
+```
 # Extract cert from genesis.
 grep `cat ~/ptn/data/pbft0.vfk` -B 3 -A 2 ~/ptn/config/pbft_genesis.json | sed -e 's@^.*{@{@' -e 's@^.*},@}@' > ~/ptn/data/pbft0.cert
 ```
 
 ## Run (Private) PTN
 
-Get the latest topology file from [Guild's Wiki](https://github.com/cardano-community/guild-operators/wiki/Topology-for-Network-used-by-cardano-node-on-PTN) 
-
-``` bash
-$ cat > ~/ptn/config/pbft_topology.json <<EOF
-{
-  "Producers":[
-     {
-        "addr":"51.79.141.170",
-        "port":9000,
-        "valency":1
-     },     {
-        "addr":"88.99.83.86",
-        "port":9000,
-        "valency":1
-     },
-     {
-        "addr":"139.99.237.20",
-        "port":9000,
-        "valency":1
-     },
-     {
-        "addr":"139.99.237.20",
-        "port":9001,
-        "valency":1
-     }
-  ]
-}
-EOF
-```
+Get the latest topology file from [Guild's Wiki](https://github.com/cardano-community/guild-operators/wiki/Topology-for-Network-used-by-cardano-node-on-PTN) and save it as ~/ptn/config/pbft_topology.json
 
 ### For Active node
 
