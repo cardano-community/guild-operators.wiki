@@ -230,7 +230,7 @@ $ cardano-node run \
 
 ``` bash
 $ cd ~/ptn/config &&
-cardano-cli signing-key-address --real-pbft --testnet-magic `jq '.protocolConsts.protocolMagic' pbft_genesis.json` --secret ../data/pbft0.key
+cardano-cli signing-key-address --real-pbft --testnet-magic `jq '.protocolConsts.protocolMagic' ~/ptn/config/pbft_genesis.json` --secret ~/ptn/data/pbft0.key
 2cWKMJemoBamE3NqsmfLZjLZ87jPzYLtByRQuvSngWjqKCJE3zh3T9Be43EU1PGQqon88
 VerKey address with root f57cfc08dd0db9f2806a35a2fb3770a7cfaa08972f074c96b7c48fbf, attributes: AddrAttributes { derivation path: {} }
 ```
