@@ -1,5 +1,3 @@
-# Welcome to the guild-operators wiki!!
-
 This is a how-to guide for getting up and running on the Haskell testnet network. The initial draft below is all [ilap]'s work, KUDOS to him !! 
 
 ## Install & Config Shelley's Haskell Private Testnet (currently on Real-PBFT)
