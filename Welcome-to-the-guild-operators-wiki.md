@@ -1,4 +1,4 @@
-This is a how-to guide for getting up and running on the Haskell testnet network. The initial draft below is all [ilap]'s work, KUDOS to him !! 
+This is a how-to guide for getting up and running on the private Haskell testnet network (note that the codebase currently is more aligned with Byron on pBFT than shelley, and this network is primarily to simply work with familiarisation using modular components). The initial draft below is all [ilap]'s work, KUDOS to him !! 
 
 ## Install & Config Shelley's Haskell Private Testnet (currently on Real-PBFT)
 
@@ -21,7 +21,7 @@ Cloning into 'cardano-node'...
 ## Build & Install `cardano-node` and `cardano-cli`
 
 ``` bash
-$ cd cardano-node/cardano-node && stack build && stack install && . ~/.profile`
+$ cd cardano-node/cardano-node && stack build && stack install && . ~/.profile
 ```
 ### Update
 
