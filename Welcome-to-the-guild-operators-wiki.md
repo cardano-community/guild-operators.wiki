@@ -1,6 +1,4 @@
-This is a how-to guide for getting up and running on the private Haskell testnet network (note that the codebase currently is more aligned with Byron on pBFT than shelley, and this network is primarily to simply work with familiarisation using modular components). The initial draft below is all [ilap]'s work, KUDOS to him !! 
-
-## Install & Config Shelley's Haskell Private Testnet (currently on Real-PBFT)
+## Install & Config Shelley's Haskell Private Testnet
 
 ### Install prerequisites
 
