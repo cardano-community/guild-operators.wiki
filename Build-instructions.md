@@ -14,7 +14,7 @@ confirm 2x ENTER and type YES at the end to add ghcup to your PATH variable
 Then restart your terminal session or execute 
 
 ```
-source /home/mgu/.ghcup/env
+source ~/.ghcup/env
 ``` 
 to use the ghcup command for the next steps
 
