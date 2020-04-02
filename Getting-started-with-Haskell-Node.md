@@ -27,7 +27,7 @@ export CNODE_HOME=/opt/cardano/cnode
 sudo mkdir -p $CNODE_HOME
 sudo chown -R $USER:$USER $CNODE_HOME
 chmod -R 755 $CNODE_HOME
-mkdir $CNODE_HOME/files $CNODE_HOME/db CNODE_HOME/logs $CNODE_HOME/scripts $CNODE_HOME/sockets $CNODE_HOME/priv $CNODE_HOME/logs
+mkdir $CNODE_HOME/files $CNODE_HOME/db $CNODE_HOME/logs $CNODE_HOME/scripts $CNODE_HOME/sockets $CNODE_HOME/priv $CNODE_HOME/logs
 cd $CNODE_HOME/files
 curl -o ptn0.yaml https://raw.githubusercontent.com/cardano-community/guild-operators/master/files/ptn0.yaml
 curl  https://raw.githubusercontent.com/cardano-community/guild-operators/master/files/genesis.json | jq '.' > genesis.json
