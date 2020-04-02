@@ -3,32 +3,30 @@
 #### Create singing and verifying keys
 
 ``` bash
-$ cardano-cli keygen --real-pbft --secret ~/ptn/data/pbft0.key --no-password
+$ cardano-cli keygen --real-pbft --secret $CNODE_HOME/priv/pbft0p.key --no-password
 ```
 
 #### Create verification key
 
 ``` bash
-
 # Create the verification key
-cardano-cli to-verification --real-pbft --secret ~/ptn/data/pbft0.key --to ~/ptn/data/pbft0.vfk
+cardano-cli to-verification --real-pbft --secret $CNODE_HOME/priv/pbft0p.key --to $CNODE_HOME/priv/pbft0p.vfk
 
 # Check the verification/public key
-cardano-cli signing-key-public --real-pbft --secret ~/ptn/data/pbft0.key | awk '/base64/ { print $4}'
+cardano-cli signing-key-public --real-pbft --secret $CNODE_HOME/priv/pbft0p.key | awk '/base64/ { print $4}'
 # HyZ+SQ3odbYPH...A==
-cat ~/ptn/data/pbft0.vfk
+cat $CNODE_HOME/priv/pbft0p.vfk
 # HyZ+SQ3odbYPH...A==
-
 ```
 
 #### Create certificates
-```
+``` bash
 $ cardano-cli issue-delegation-certificate \
---config ~/ptn/config/pbft_config.json \
+--config $CNODE_HOME/files/config.json \
 --since-epoch <?> \
 --secret <THE ISSUER SECRET/KEY FOR GENESIS> \
---delegate-key ~/ptn/data/pbft0.key \
---certificate ~/ptn/data/pbft0.json
+--delegate-key $CNODE_HOME/priv/pbft0p.key \
+--certificate $CNODE_HOME/files/pbft0p.json
 ```
 #### Start Passive Node
 
@@ -38,8 +36,8 @@ cardano-node run \
           --config $CNODE_HOME/files/ptn0.yaml \
           --database-path $CNODE_HOME/db \
           --host-addr $(curl ifconfig.me) \
-          --signing-key $CNODE_HOME/priv/pbft0.key \
-          --delegation-certificate $CNODE_HOME/files/pbft0.json \
+          --signing-key $CNODE_HOME/priv/pbft0p.key \
+          --delegation-certificate $CNODE_HOME/files/pbft0p.json \
           --port 9000 \
           --socket-path $CNODE_HOME/sockets/0 \
           --topology $CNODE_HOME/files/topology.json
