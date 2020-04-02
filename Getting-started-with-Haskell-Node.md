@@ -29,9 +29,9 @@ sudo chown -R $USER:$USER $CNODE_HOME
 chmod -R 755 $CNODE_HOME
 mkdir $CNODE_HOME/files $CNODE_HOME/db $CNODE_HOME/logs $CNODE_HOME/scripts $CNODE_HOME/sockets $CNODE_HOME/priv $CNODE_HOME/logs
 cd $CNODE_HOME/files
-curl -o ptn0.yaml https://raw.githubusercontent.com/cardano-community/guild-operators/master/files/ptn0.yaml
-curl  https://raw.githubusercontent.com/cardano-community/guild-operators/master/files/genesis.json | jq '.' > genesis.json
-curl https://raw.githubusercontent.com/cardano-community/guild-operators/master/files/topology.json | jq '.' > topology.json
+curl -o ptn0.yaml https://raw.githubusercontent.com/cardano-community/guild-operators/master/files/ptn0/files/ptn0.yaml
+curl  https://raw.githubusercontent.com/cardano-community/guild-operators/master/files/ptn0/files/genesis.json | jq '.' > genesis.json
+curl https://raw.githubusercontent.com/cardano-community/guild-operators/master/files/ptn0/files/topology.json | jq '.' > topology.json
 # If using a different CNODE_HOME than in this example, execute the below:
 # sed -i -e "s#/opt/cardano/cnode#${CNODE_HOME}#" $CNODE_HOME/files/ptn0.yaml
 ## For future use:
@@ -39,7 +39,7 @@ curl https://raw.githubusercontent.com/cardano-community/guild-operators/master/
 ## -e "s#NodeId:.*#NodeId:`od -A n -t u8 -N 8 /dev/urandom`#" \
 cd -
 cd $CNODE_HOME/scripts
-curl -o cnode.sh https://raw.githubusercontent.com/cardano-community/guild-operators/master/files/cnode.sh.templ
+curl -o cnode.sh https://raw.githubusercontent.com/cardano-community/guild-operators/master/files/ptn0/files/cnode.sh.templ
 # sed -i -e "s#/opt/cardano/cnode#${CNODE_HOME}#" cnode.sh
 cd -
 ```
