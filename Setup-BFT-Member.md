@@ -18,7 +18,7 @@ cat $CNODE_HOME/priv/pbft0.vfk
 #### Extract your cert from genesis using below
 ``` bash
 # Extract cert from genesis.
-grep `cat $CNODE_HOME/priv/pbft0.vfk` -B 3 -A 2 $CNODE_HOME/files/genesis.json | sed -e 's@^.*{@{@' -e 's@^.*},@}@' > $CNODE_HOME/files/pbft0.json
+grep `cat $CNODE_HOME/priv/pbft0.vfk` -B 4 -A 3 $CNODE_HOME/files/genesis.json | sed -e 's@^.*{@{@' -e 's@^.*},@}@' > $CNODE_HOME/files/pbft0.json
 ```
 
 #### Start Node
