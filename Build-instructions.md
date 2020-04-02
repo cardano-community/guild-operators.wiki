@@ -1,7 +1,5 @@
 This document is built using [IOHK build instructions](https://github.com/input-output-hk/cardano-node/blob/master/doc/building-running.md) as base with additional info.
 
-### Building Under Debian and Ubuntu
-
 #### Using Cabal
 
 The instructions for Debian and Ubuntu are largely identical.

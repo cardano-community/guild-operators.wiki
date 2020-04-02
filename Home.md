@@ -9,6 +9,6 @@ If there are any discrepancies/suggestions/contributions for this document, plea
   - Build Instructions - Stack
   - [Build Instructions - Cabal](https://github.com/cardano-community/guild-operators/wiki/Build-instructions#using-cabal)
   - Build Instructions - Nix
-  - Set up and connect to the network as BFT leader
-  - Set up and connect to the network as a passive member
+  - [Set up and connect to the network as BFT leader](https://github.com/cardano-community/guild-operators/wiki/Setup-BFT-Member.md)
+  - [Set up and connect to the network as a passive member](https://github.com/cardano-community/guild-operators/wiki/Setup-Passive-Member.md)
 - [Trusted Peers for Jormungandr Node](https://github.com/cardano-community/guild-operators#trusted-peers)
