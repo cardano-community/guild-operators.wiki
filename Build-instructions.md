@@ -1,7 +1,5 @@
 This document is built using [IOHK build instructions](https://github.com/input-output-hk/cardano-node/blob/master/doc/building-running.md) as base with additional info.
 
-### Building Under Debian and Ubuntu
-
 #### Using Cabal
 
 The instructions for Debian and Ubuntu are largely identical.
@@ -58,3 +56,31 @@ For example, for cardano-cli 1.9.3 it is
 ~/cardano-node/dist-newstyle/build/x86_64-linux/ghc-8.6.5/cardano-node-1.9.3/x/cardano-cli/build/cardano-cli/
 ```
 
+#### Using Nix
+
+
+The [Nix Package Manager][nix] can be installed on most Linux distributions by downloading and
+running the installation script:
+```
+curl https://nixos.org/nix/install > install-nix.sh
+./install-nix.sh
+```
+and following the directions.
+
+To improve build speed, it is possible to set up a binary cache maintained by IOHK (**this is
+optional**):
+```
+sudo mkdir -p /etc/nix
+cat <<EOF | sudo tee /etc/nix/nix.conf
+substituters = https://cache.nixos.org https://hydra.iohk.io
+trusted-public-keys = iohk.cachix.org-1:DpRUyj7h7V830dp/i6Nti+NEO2/nhblbov/8MW7Rqoo= hydra.iohk.io:f/Ea+s+dFdN+3Y/G+FDgSq+a5NEWhJGzdjvKNGv0/EQ= cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+EOF
+```
+
+Once Nix is installed, log out and then log back in and then in a `nix-shell` session:
+```
+git clone https://github.com/input-output-hk/cardano-node
+cd cardano-node
+nix-build -A scripts.mainnet.node -o mainnet-node-local
+./mainnet-node-local
+```

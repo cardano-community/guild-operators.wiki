@@ -5,16 +5,41 @@ Use the sidebar to navigate through the topics. Note that the instructions assum
 Note that currently the network is on real-pbft consensus. This is not shelley codebase , and its best to set your expectation accordingly. This is currently only useful to get familiar with modular architecture and usage.
 
 ##### Folder structure
+The documentation will use the below as a reference folder.
 
     /opt/cardano/cnode          # Top-Level Folder
     ├── ...
     ├── files                   # Config, genesis and topology files
+    │   ├── ...
     │   ├── genesis.json        # Genesis file referenced in ptn0.yaml
     │   ├── ptn0.yaml           # Config file used by cardano-node
-    │   └── inventory.json      # Map of Real-PBFT chain cardano-node will connect to
+    │   └── inventory.json      # Map of Real-PBFT chain for cardano-node
     ├── db                      # DB Store for cardano-node
+    ├── logs                    # Logs for cardano-node
+    ├── priv                    # Folder to store your keys (permission: 600)
     ├── scripts                 # Scripts to start and interact with cardano-node
     ├── sockets                 # Socket files created by cardano-node
-    ├── priv                    # Folder to store confidential data (permission: 600)
     └── ...
 
+You can create the above using sample commands below:
+``` bash
+export CNODE_HOME=/opt/cardano/cnode
+sudo mkdir -p $CNODE_HOME
+sudo chown -R $USER:$USER $CNODE_HOME
+chmod -R 755 $CNODE_HOME
+mkdir $CNODE_HOME/files $CNODE_HOME/db CNODE_HOME/logs $CNODE_HOME/scripts $CNODE_HOME/sockets $CNODE_HOME/priv $CNODE_HOME/logs
+cd $CNODE_HOME/files
+curl -o ptn0.yaml https://raw.githubusercontent.com/cardano-community/guild-operators/master/files/ptn0.yaml
+curl  https://raw.githubusercontent.com/cardano-community/guild-operators/master/files/genesis.json | jq '.' > genesis.json
+curl https://raw.githubusercontent.com/cardano-community/guild-operators/master/files/topology.json | jq '.' > topology.json
+# If using a different CNODE_HOME than in this example, execute the below:
+# sed -i -e "s#/opt/cardano/cnode#${CNODE_HOME}#" $CNODE_HOME/files/ptn0.yaml
+## For future use:
+## It generates random NodeID:
+## -e "s#NodeId:.*#NodeId:`od -A n -t u8 -N 8 /dev/urandom`#" \
+cd -
+cd $CNODE_HOME/scripts
+curl -o cnode.sh https://raw.githubusercontent.com/cardano-community/guild-operators/master/files/cnode.sh.templ
+# sed -i -e "s#/opt/cardano/cnode#${CNODE_HOME}#" cnode.sh
+cd -
+```
