@@ -2,8 +2,6 @@ This document is built using [IOHK build instructions](https://github.com/input-
 
 #### Using Cabal
 
-The instructions for Debian and Ubuntu are largely identical.
-
 The required versions are [GHC 8.6.5][ghc865] and [Cabal-3.0][cabal30].
 You best get them with the Haskell installer tool [ghcup][ghcup].
 
@@ -26,12 +24,14 @@ ghc --version
 ```
 The code in the Haskell node also requires that the development packages for a couple of Linux
 system libraries be installed:
+
+The instructions for **Debian and Ubuntu** are identical.
 ```
 sudo apt-get update
 sudo apt-get -y install pkg-config libgmp-dev libssl-dev libtinfo-dev libsystemd-dev zlib1g-dev
 ```
 
-If you're using CentOS, the corresponding packages will be:
+If you're using **CentOS**, the corresponding packages will be:
 ```
 sudo yum update
 sudo yum -y install pkgconfig gmp-devel openssl-devel ncurses-libs systemd-devel zlib-devel
