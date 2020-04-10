@@ -2,6 +2,21 @@ This document is built using [IOHK build instructions](https://github.com/input-
 
 #### Using Cabal
 
+The code in the Haskell node also requires that the development packages for a couple of Linux
+system libraries be installed:
+
+The instructions for **Debian and Ubuntu** are identical.
+```
+sudo apt-get update
+sudo apt-get -y install curl build-essential pkg-config libffi-dev libgmp-dev libssl-dev libtinfo-dev libsystemd-dev zlib1g-dev tmux
+```
+
+If you're using **CentOS**, the corresponding packages will be:
+```
+sudo yum update
+sudo yum -y install curl pkgconfig libffi-devel gmp-devel openssl-devel ncurses-libs systemd-devel zlib-devel tmux
+```
+
 The required versions are [GHC 8.6.5][ghc865] and [Cabal-3.0][cabal30].
 You best get them with the Haskell installer tool [ghcup][ghcup].
 
@@ -22,20 +37,7 @@ ghcup install 8.6.5
 ghcup set 8.6.5
 ghc --version
 ```
-The code in the Haskell node also requires that the development packages for a couple of Linux
-system libraries be installed:
 
-The instructions for **Debian and Ubuntu** are identical.
-```
-sudo apt-get update
-sudo apt-get -y install curl build-essential pkg-config libffi-dev libgmp-dev libssl-dev libtinfo-dev libsystemd-dev zlib1g-dev tmux
-```
-
-If you're using **CentOS**, the corresponding packages will be:
-```
-sudo yum update
-sudo yum -y install curl pkgconfig libffi-devel gmp-devel openssl-devel ncurses-libs systemd-devel zlib-devel tmux
-```
 Finally the Cardano Node git repo can be cloned and the code built:
 ```
 git clone https://github.com/input-output-hk/cardano-node
