@@ -28,13 +28,13 @@ system libraries be installed:
 The instructions for **Debian and Ubuntu** are identical.
 ```
 sudo apt-get update
-sudo apt-get -y install pkg-config libgmp-dev libssl-dev libtinfo-dev libsystemd-dev zlib1g-dev
+sudo apt-get -y install curl build-essential pkg-config libffi-dev libgmp-dev libssl-dev libtinfo-dev libsystemd-dev zlib1g-dev tmux
 ```
 
 If you're using **CentOS**, the corresponding packages will be:
 ```
 sudo yum update
-sudo yum -y install pkgconfig gmp-devel openssl-devel ncurses-libs systemd-devel zlib-devel
+sudo yum -y install curl pkgconfig libffi-devel gmp-devel openssl-devel ncurses-libs systemd-devel zlib-devel tmux
 ```
 Finally the Cardano Node git repo can be cloned and the code built:
 ```
