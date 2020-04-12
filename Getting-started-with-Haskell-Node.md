@@ -43,7 +43,7 @@ curl https://raw.githubusercontent.com/cardano-community/guild-operators/master/
 cd -
 cd $CNODE_HOME/scripts
 
-curl -o cnode.sh https://raw.githubusercontent.com/cardano-community/guild-operators/master/files/ptn0/files/cnode.sh.templ
+curl -o cnode.sh https://raw.githubusercontent.com/cardano-community/guild-operators/master/files/ptn0/scripts/cnode.sh.templ
 # sed -i -e "s#/opt/cardano/cnode#${CNODE_HOME}#" cnode.sh
 cd -
 ```
