@@ -24,6 +24,6 @@ grep `cat $CNODE_HOME/priv/pbft0.vfk` -B 4 -A 3 $CNODE_HOME/files/genesis.json |
 #### Start Node
 ``` bash
 # Run the node
-cd $CNODE_HOME
+cd $CNODE_HOME/scripts
 ./cnode.sh
 ```
