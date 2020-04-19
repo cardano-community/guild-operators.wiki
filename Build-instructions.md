@@ -42,8 +42,22 @@ Finally the Cardano Node git repo can be cloned and the code built:
 ``` bash
 git clone https://github.com/input-output-hk/cardano-node
 cd cardano-node
-cabal build all --enable-profiling
+cabal build
 ```
+cabal build all
+```
+
+Now you can copy the binaries into your ~/.local/bin folder (when part of the PATH variable)
+```
+cardano-node
+cardano-cli
+chairman
+```
+
+You can see the build location path from the last few output lines of `cabal build all` command.
+For example, for cardano-cli 1.10.1 it is 
+```
+~/cardano-node/dist-newstyle/build/x86_64-linux/ghc-8.6.5/cardano-node-1.10.1/x/cardano-cli/build/cardano-cli/
 
 #### Using Nix
 
