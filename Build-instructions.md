@@ -17,6 +17,7 @@ sudo yum update
 sudo yum -y install curl pkgconfig libffi-devel gmp-devel openssl-devel ncurses-libs systemd-devel zlib-devel tmux
 # You might need to create a symlink to /usr/lib64/libtinfo.so as per below if one does not already exist
 # sudo ln -s $(ls -1 /usr/lib64/libtinfo.so* | tail -1) /usr/lib64/libtinfo.so
+# sudo ln -s $(ls -1 /usr/lib64/libtinfo.so* | tail -1) /usr/lib64/libtinfo.so.5
 ```
 
 The required versions are [GHC 8.6.5][ghc865] and [Cabal-3.0][cabal30].
