@@ -1,8 +1,9 @@
 This document is built using [IOHK build instructions](https://github.com/input-output-hk/cardano-node/blob/master/doc/building-running.md) as base with additional info, which we can propose to add if it makes sense.
 
-#### Using Cabal
+### Using Cabal
 
-##### Cardano Node
+#### Cardano Node
+
 The code in the Haskell node also requires that the development packages for a couple of Linux system libraries be installed:
 
 The instructions for **Debian and Ubuntu** are identical.
@@ -59,7 +60,7 @@ For example, for cardano-cli 1.10.1 it is
 ```
 ~/cardano-node/dist-newstyle/build/x86_64-linux/ghc-8.6.5/cardano-node-1.10.1/x/cardano-cli/build/cardano-cli/
 ```
-##### Cardano DB Sync tool
+#### Cardano DB Sync tool
 
 Instructions below you'd want to create a local postgresql instance, with a working build. For now, we leave the set up and securing of postgres Database to the user.
 
@@ -114,7 +115,7 @@ psql cexplorer_phtn
 # select * from tx;
 ```
 
-#### Using Nix (depreciated)
+### Using Nix (depreciated)
 
 *We are depreciating use of Nix due to maintainance efforts to keep docos up-to-date and target audience, we fear in absence of maintainers - these instructions would almost always be behind the rest of the document*
 
