@@ -102,7 +102,7 @@ Type `exit` at shell to return to your original user.
 
 ##### Verify Login to postgres instance
 ``` bash
-export PGPASSFILE=/opt/cardano/cnode/priv/files/.pgpass
+export PGPASSFILE=/opt/cardano/cnode/priv/.pgpass
 echo "localhost:5432:cexplorer_phtn:$(whoami):password" > $PGPASSFILE
 chmod 0600 /opt/cardano/cnode/priv/.pgpass
 psql -U $(whoami)
