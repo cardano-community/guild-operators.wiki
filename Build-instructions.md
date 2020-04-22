@@ -62,20 +62,18 @@ For example, for cardano-cli 1.10.1 it is
 ```
 #### Cardano DB Sync tool
 
-Instructions below you'd want to create a local postgresql instance, with a working build. For now, we leave the set up and securing of postgres Database to the user.
+Instructions below are for creating a local working postgresql instance. For now, we leave the best practices for postgres database to the user and focus on minimal relevant config for `cardano-db-sync` tool.
 
-Follow steps below to set up Postgres Server:
+##### Set up a local Postgres Server:
 ``` bash
 sudo yum install -y postgresql-server postgresql-server-devel postgresql-contrib postgresql-devel
 sudo postgresql-setup initdb
+# TODO: For consistency on this page, edit /var/lib/pgsql/data/pg_hba.conf to replace ident with md5 for localhost and 127.0.0.1 (except lines with replication)
 sudo systemctl start postgresql
 sudo systemctl enable postgresql
-sudo su postgres
-## TODO: Add instructions for creating users and setting security
-## TODO: Verify connection for normal user via psql 
 ```
-
-To build the cardano-db-sync tool , the instructions are similar to cardano-node:
+##### Build cardano-db-sync
+To build instructions for cardano-db-sync tool will be similar to cardano-node:
 ``` bash
 git clone https://github.com/input-output-hk/cardano-db-sync
 cd cardano-db-sync
@@ -83,22 +81,40 @@ cabal build all
 ```
 Now you can copy the cardano-db-sync binary to your ~/.local/bin folder as before using the output (scan for line starting with *Linking..*).
 
-Verify that you can connect to your postgres instance at shell level
+##### Create User in Postgres
+Login to Postgres instance as superuser:
 ``` bash
-## TODO: echo "localhost:host:5432:cexplorer_phtn:$(whoami):$PGPASSWORD > /opt/cardano/cnode/priv/.pgpass
+echo $(whoami)
+sudo su postgres
+psql
+```
+Execute the below in psql prompt. Replace the username to be your OS user (output of `echo $(whoami)` command executed above) :
+``` sql
+CREATE ROLE <username> superuser;
+CREATE USER <username>;
+GRANT ROOT TO <username>;
+ALTER USER <username> PASSWORD 'Password';
+\q
+```
+Type `exit` at shell to return to your original user.
 
+##### Verify Login to postgres instance
+``` bash
 export PGPASSFILE=/opt/cardano/cnode/priv/files/.pgpass
-psql cexplorer_phtn
-## TODO: Sample successful output
-
+echo "localhost:5432:cexplorer_phtn:$(whoami):password" > $PGPASSFILE
+chmod 0600 /opt/cardano/cnode/priv/.pgpass
+psql -U $(whoami)
+## TODO: Sample output
 ```
 
-Prepare DB:
+##### Prepare DB for db-sync-tool :
 ``` bash
-## Edit scripts/postgresql-setup.sh, replace value for PGPASSFILE and string cexplorer with cexplorer_phtn
-scripts/postgresql-setup.sh --dropdb #if exists already, will fail if it doesnt - thats OK
+# scripts/postgresql-setup.sh --dropdb #if exists already, will fail if it doesnt - thats OK
 scripts/postgresql-setup.sh --createdb
-# Verify output is successful
+# Password:
+# Password:
+# All good!
+## Verify you can see "All good!" as above
 ```
 
 Start cardano-db-sync tool:
@@ -106,13 +122,43 @@ Start cardano-db-sync tool:
 PGPASSFILE=/opt/cardano/cnode/priv/files/.pgpass cardano-db-sync --config /opt/cardano/cnode/files/ptn0.yaml --genesis-file /opt/cardano/cnode/files/genesis.json --socket-path /opt/cardano/cnode/sockets/pbft_node.socket --schema-dir schema/
 ```
 
+You can use same instructions above to repeat and execute `cardano-db-sync-extended` as well.
+
 To test, connect to postgres instance and execute commands as per below:
 ``` bash
 export PGPASSFILE=/opt/cardano/cnode/priv/files/.pgpass
 psql cexplorer_phtn
-# \dt
-# select * from meta;
-# select * from tx;
+```
+```postgres
+\dt
+#            List of relations
+# Schema |      Name      | Type  | Owner 
+#--------+----------------+-------+-------
+# public | block          | table | <username>
+# public | epoch          | table | <username>
+# public | meta           | table | <username>
+# public | schema_version | table | <username>
+# public | slot_leader    | table | <username>
+# public | tx             | table | <username>
+# public | tx_in          | table | <username>
+# public | tx_out         | table | <username>
+#(8 rows)
+
+select * from meta;
+# id | protocol_const | slot_duration |     start_time      | network_name 
+#----+----------------+---------------+---------------------+--------------
+#  1 |          43200 |         20000 | 2020-04-12 13:55:37 | pHTN
+#(1 row)
+
+select * from tx;
+# id |                                hash                                | block | fee |     out_sum      | size 
+#----+--------------------------------------------------------------------+-------+-----+------------------+------
+#  1 | \x26b63ce785b16fc53ba3ab882ac0e5342a77b33f355ba82982e3e2d5e05500df |     1 |   0 |       1000000000 |    0
+#  2 | \xbd8f661658dabbb557d4b5e23264d34fda2a2304daccdac283e337581a88c479 |     1 |   0 |   62499975000000 |    0
+#  3 | \x17fbf571b7d091e9cfb6853cd5fb603031831ce7e5e3acbb4b842960e90ba419 |     1 |   0 |   62499975000000 |    0
+#  4 | \x3e7e3c1105d3bd76a2b5ae897e1b79b86c7834e68409e533afc318112405ff69 |     1 |   0 |   62499975000000 |    0
+# ...
+# (36 rows)
 ```
 
 ### Using Nix (depreciated)
