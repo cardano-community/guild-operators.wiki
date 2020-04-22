@@ -160,32 +160,3 @@ select * from tx;
 # ...
 # (36 rows)
 ```
-
-### Using Nix (depreciated)
-
-*We are depreciating use of Nix due to maintainance efforts to keep docos up-to-date and target audience, we fear in absence of maintainers - these instructions would almost always be behind the rest of the document*
-
-The [Nix Package Manager][nix] can be installed on most Linux distributions by downloading and
-running the installation script:
-``` bash
-curl https://nixos.org/nix/install > install-nix.sh
-./install-nix.sh
-```
-and following the directions.
-
-To improve build speed, it is possible to set up a binary cache maintained by IOHK (**this is optional**):
-``` bash
-sudo mkdir -p /etc/nix
-cat <<EOF | sudo tee /etc/nix/nix.conf
-substituters = https://cache.nixos.org https://hydra.iohk.io
-trusted-public-keys = iohk.cachix.org-1:DpRUyj7h7V830dp/i6Nti+NEO2/nhblbov/8MW7Rqoo= hydra.iohk.io:f/Ea+s+dFdN+3Y/G+FDgSq+a5NEWhJGzdjvKNGv0/EQ= cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-EOF
-```
-
-Once Nix is installed, log out and then log back in and then in a `nix-shell` session:
-```
-git clone https://github.com/input-output-hk/cardano-node
-cd cardano-node
-nix-build -A scripts.mainnet.node -o mainnet-node-local
-./mainnet-node-local
-```
